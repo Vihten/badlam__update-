@@ -1,0 +1,176 @@
+name: Publish BADLAM for Windows
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing draft or stable release tag (vMAJOR.MINOR.PATCH)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-windows-application
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'Vihten/badlam__update-' && github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      RELEASE_TAG: ${{ inputs.release_tag }}
+    steps:
+      - name: Verify the release and promote the public update feed
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Set-StrictMode -Version Latest
+
+          function Invoke-Gh {
+            $output = & gh @args
+            if ($LASTEXITCODE -ne 0) { throw "GitHub CLI failed ($LASTEXITCODE)." }
+            return $output
+          }
+
+          function Get-StableVersion([string]$Tag) {
+            if ($Tag -cnotmatch '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$') {
+              throw 'Expected a stable vMAJOR.MINOR.PATCH tag.'
+            }
+            return [version]$Tag.Substring(1)
+          }
+
+          function Get-UpdateFeed {
+            $files = Invoke-Gh api "$api/contents?ref=main" | ConvertFrom-Json
+            $entry = $files | Where-Object name -CEQ 'latest.json'
+            if ($entry) {
+              $file = Invoke-Gh api "$api/contents/latest.json?ref=main" | ConvertFrom-Json
+              $json = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($file.content))
+              return @{ sha = $file.sha; version = (Get-StableVersion (($json | ConvertFrom-Json).tag_name)) }
+            }
+            return @{ sha = ''; version = [version]'0.0.0' }
+          }
+
+          function Read-Assets($Release) {
+            if ($Release.prerelease -or $Release.tag_name -cne $tag -or
+                (-not $Release.draft -and $Release.html_url -cne "$releaseBase/tag/$tag") -or
+                [string]::IsNullOrWhiteSpace($Release.body) -or @($Release.assets).Count -ne $assetNames.Count) {
+              throw 'Release metadata or asset count is invalid.'
+            }
+            $assets = @{}
+            foreach ($asset in $Release.assets) {
+              if ($asset.name -cnotin $assetNames -or $assets.ContainsKey($asset.name) -or $asset.size -le 0 -or
+                  $asset.state -cne 'uploaded' -or
+                  (-not $Release.draft -and $asset.browser_download_url -cne "$releaseBase/download/$tag/$($asset.name)") -or
+                  $asset.digest -cnotmatch '^sha256:[a-f0-9]{64}$') {
+                throw 'Release asset metadata is invalid.'
+              }
+              $assets[$asset.name] = $asset
+            }
+            return $assets
+          }
+
+          function Verify-Assets([string]$Directory, $Assets) {
+            foreach ($name in $assetNames) {
+              $path = Join-Path $Directory $name
+              $hash = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
+              if ((Get-Item -LiteralPath $path).Length -ne $Assets[$name].size -or
+                  "sha256:$hash" -cne $Assets[$name].digest) {
+                throw "Remote asset size or SHA-256 does not match: $name"
+              }
+            }
+
+            $hashes = @{}
+            foreach ($line in Get-Content -LiteralPath (Join-Path $Directory 'SHA256SUMS.txt')) {
+              if ($line -cnotmatch '^([a-f0-9]{64})  ([A-Za-z0-9._-]+)$') { throw 'Malformed SHA256SUMS.txt.' }
+              $hash, $name = $Matches[1], $Matches[2]
+              if ($name -cnotin $contentNames -or $hashes.ContainsKey($name) -or "sha256:$hash" -cne $Assets[$name].digest) {
+                throw "Invalid asset digest in SHA256SUMS.txt: $name"
+              }
+              $hashes[$name] = $hash
+            }
+            if ($hashes.Count -ne $contentNames.Count) { throw 'A release asset is missing from SHA256SUMS.txt.' }
+            $manifest = Get-Content -LiteralPath (Join-Path $Directory $manifestName) -Raw | ConvertFrom-Json -AsHashtable
+            if ($manifest.Count -ne 6 -or ($manifest.schemaVersion -isnot [int] -and $manifest.schemaVersion -isnot [long]) -or
+                $manifest.schemaVersion -ne 1 -or
+                $manifest.channel -cne 'stable' -or $manifest.version -cne $version.ToString() -or
+                $manifest.installerAsset -cne $installer -or $manifest.sha256 -cne $hashes[$installer] -or
+                ($manifest.size -isnot [int] -and $manifest.size -isnot [long]) -or $manifest.size -ne $Assets[$installer].size) {
+              throw 'The update manifest does not describe this installer.'
+            }
+          }
+
+          $tag = $env:RELEASE_TAG
+          $version = Get-StableVersion $tag
+          $api = "repos/$env:GH_REPO"
+          $releaseBase = "https://github.com/$env:GH_REPO/releases"
+          $stem = "BADLAM-$version"
+          $installer = "$stem-Online-Setup-x64.exe"
+          $manifestName = "$stem-windows-x64.update.json"
+          $contentNames = @("$stem-payload.7z", $installer, $manifestName)
+          $assetNames = $contentNames + 'SHA256SUMS.txt'
+          $releases = Invoke-Gh api "$api/releases?per_page=100" --paginate --slurp | ConvertFrom-Json -NoEnumerate
+          $matchingReleases = @(foreach ($page in $releases) { $page | Where-Object tag_name -CEQ $tag })
+          if ($matchingReleases.Count -ne 1) { throw 'Upload the four approved assets to a draft release for the selected tag.' }
+          $release = $matchingReleases[0]
+          $assets = Read-Assets $release
+          $endpoint = "$api/releases/$($release.id)"
+
+          $feed = Get-UpdateFeed
+          if ($feed.version -gt $version) {
+            Write-Host "The existing update feed is newer than $tag."
+            return
+          }
+
+          if ($release.draft) {
+            $draftFiles = Join-Path $env:RUNNER_TEMP 'badlam-draft'
+            $null = New-Item -Path $draftFiles -ItemType Directory
+            $null = Invoke-Gh release download $tag --dir $draftFiles --pattern '*'
+            Verify-Assets $draftFiles $assets
+            $null = Invoke-Gh api $endpoint --method PATCH -F draft=false -f make_latest=false
+          }
+
+          $publicFiles = Join-Path $env:RUNNER_TEMP 'badlam-public'
+          $null = New-Item -Path $publicFiles -ItemType Directory
+          foreach ($name in $assetNames) {
+            $publicUrl = "$releaseBase/download/$tag/$name"
+            curl.exe --disable --fail --silent --show-error --location --proto '=https' --proto-redir '=https' `
+              --retry 4 --retry-all-errors --connect-timeout 15 --max-time 180 `
+              --output (Join-Path $publicFiles $name) $publicUrl
+            if ($LASTEXITCODE -ne 0) { throw "Anonymous HTTPS download failed: $name" }
+          }
+          Verify-Assets $publicFiles $assets
+
+          $publicRelease = Invoke-Gh api $endpoint | ConvertFrom-Json
+          if ($publicRelease.draft) { throw 'The release is still a draft.' }
+          $publicAssets = Read-Assets $publicRelease
+          Verify-Assets $publicFiles $publicAssets
+          $null = Invoke-Gh api $endpoint --method PATCH -f make_latest=true
+
+          $feed = Get-UpdateFeed
+          if ($feed.version -gt $version) { throw 'A newer update feed appeared during publication.' }
+          $metadata = [ordered]@{
+            tag_name = $tag
+            html_url = $publicRelease.html_url
+            draft = $false
+            prerelease = $false
+            body = $publicRelease.body
+            published_at = $publicRelease.published_at
+            assets = @($assetNames | ForEach-Object {
+              $asset = $publicAssets[$_]
+              @{ name = $asset.name; size = $asset.size; digest = $asset.digest; browser_download_url = $asset.browser_download_url }
+            })
+          }
+          $content = ($metadata | ConvertTo-Json -Depth 4) + "`n"
+          $request = @{
+            message = "Publish verified BADLAM $tag update feed"
+            content = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($content))
+            branch = 'main'
+          }
+          if ($feed.sha) { $request.sha = $feed.sha }
+          $request | ConvertTo-Json -Compress | gh api "$api/contents/latest.json" --method PUT --input - --silent
+          if ($LASTEXITCODE -ne 0) { throw 'Could not persist the public update feed.' }
