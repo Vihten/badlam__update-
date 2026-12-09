@@ -1,32 +1,32 @@
 {
-  "tag_name": "v1.1.16",
-  "html_url": "https://github.com/Vihten/badlam__update-/releases/tag/v1.1.16",
+  "tag_name": "v1.1.17",
+  "html_url": "https://github.com/Vihten/badlam__update-/releases/tag/v1.1.17",
   "draft": false,
   "prerelease": false,
-  "body": "## Встановлення моделей\n\n- Після обриву завантаження продовжується з уже записаних байтів. Для тимчасових мережевих помилок додано автоматичні повтори.\n- Каталог містить 15 резервних джерел із перевіркою розміру та SHA-256. Після HTTP 404 інсталятор використовує резервне джерело, якщо воно доступне.\n- Кнопка «Повторити» запускає нову спробу з тією самою папкою моделей і поточним вибором компонентів. Вікно помилки показує проблемний файл і розташування журналу.\n\nДля нового встановлення відкрийте `BADLAM-1.1.16-Online-Setup-x64.exe`. Якщо попередня спроба перервалася на завантаженні моделей, виберіть ту саму папку.\r\n",
-  "published_at": "2026-12-09T18:50:42Z",
+  "body": "## Повний набір BADLAM\n\n- При першому встановленні та в «Компонентах BADLAM» майстер за замовчуванням вибирає повний набір. Він включає моделі чату й делегування, Bolt із Gemma-драфтером, рушії зображень, відео, голосу й музики.\n- Шість вбудованих скілів доступні з чистого профілю. Qwen4 використовує адаптивний MTP. На сумісних CUDA-системах Bolt використовує окремий драфтер, а Qwen4 може залишатися в пам’яті під час делегування.\n- CPU, Vulkan і CUDA отримують однакові файли моделей. Для One-to-All потрібна NVIDIA CUDA. Повне завантаження займає приблизно 90–94 ГБ на порожній системі, залежно від профілю рушія.\n- Встановлені файли перевіряються за SHA-256 і використовуються повторно. Відновлення завантажень і резервні джерела з 1.1.16 збережено.\n\nНа ПК зі старішою версією відкрийте «Пуск» → «Компоненти BADLAM» після оновлення, щоб додати відсутні файли в наявну папку моделей.\r\n",
+  "published_at": "2026-12-09T19:16:50Z",
   "assets": [
     {
-      "digest": "sha256:1b71896d9bc5f7e519709365a0d14e4f390d2dbb726e0224939d172724744c67",
-      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.1.16/BADLAM-1.1.16-payload.7z",
-      "name": "BADLAM-1.1.16-payload.7z",
-      "size": 12071487
+      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.1.17/BADLAM-1.1.17-payload.7z",
+      "digest": "sha256:8d55f1b5c1af8c5683d543c0fa766bfffb9a019b240541eb0a5bd5d32ffb55ae",
+      "name": "BADLAM-1.1.17-payload.7z",
+      "size": 12074087
     },
     {
-      "digest": "sha256:394b18f4b0eabf761eb0b4becb96eb65fe19cb08c1896fac288e29e82e92da99",
-      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.1.16/BADLAM-1.1.16-Online-Setup-x64.exe",
-      "name": "BADLAM-1.1.16-Online-Setup-x64.exe",
-      "size": 2498863
+      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.1.17/BADLAM-1.1.17-Online-Setup-x64.exe",
+      "digest": "sha256:93370fdb8a68e37e3834449f655c30fe3af6a5ceda2f35fb0d4b7727030a4a6f",
+      "name": "BADLAM-1.1.17-Online-Setup-x64.exe",
+      "size": 2498768
     },
     {
-      "digest": "sha256:c51b924a7fcec5bd7baf70ea4c70e018d85f9f19b24d753348e2eaf4c9a1b72d",
-      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.1.16/BADLAM-1.1.16-windows-x64.update.json",
-      "name": "BADLAM-1.1.16-windows-x64.update.json",
+      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.1.17/BADLAM-1.1.17-windows-x64.update.json",
+      "digest": "sha256:4f90a3909442bf3ff5bbb8e9a04d26c32a93413fa339b192b73d45540394381a",
+      "name": "BADLAM-1.1.17-windows-x64.update.json",
       "size": 235
     },
     {
-      "digest": "sha256:2d8d296b946a4e321607c6596d6d270e90f69b388e4ccdfa4878eb9f8b39cf0f",
-      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.1.16/SHA256SUMS.txt",
+      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.1.17/SHA256SUMS.txt",
+      "digest": "sha256:d4aa3e51853c5b2731c8815bae1244e36a922e743c730051d7ccd0cb9865007f",
       "name": "SHA256SUMS.txt",
       "size": 296
     }
