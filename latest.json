@@ -1,33 +1,33 @@
 {
-  "tag_name": "v1.1.12",
-  "html_url": "https://github.com/Vihten/badlam__update-/releases/tag/v1.1.12",
+  "tag_name": "v1.1.13",
+  "html_url": "https://github.com/Vihten/badlam__update-/releases/tag/v1.1.13",
   "draft": false,
   "prerelease": false,
-  "body": "## Анімація портрета\n\n- У режимі «Відео» додано «Портрет». LivePortrait переносить міміку та невеликі рухи голови з відеозразка тривалістю до 10 секунд на фото з одним обличчям.\n- Обробка локальна. BADLAM зберігає анімацію як MP4 без звуку. Поза ділянкою обличчя кадр зберігає фон, руки й предмети з оригінального фото.\n- Оновлений майстер компонентів завантажує ваги LivePortrait і YuNet. Після оновлення відкрийте «Компоненти BADLAM» у меню «Пуск» і виберіть «Анімація портрета».\n- Відновлено завантаження Tor Expert Bundle з офіційного архіву Tor Project.\n",
-  "published_at": "2026-12-08T17:15:12Z",
+  "body": "## Рух людини в наявному відео\n\n- Дія «Обробити рух» запускає One-to-All 1.3B на NVIDIA CUDA. Вона працює з кліпами на 1–10 секунд і використовує вихідні кадри для збереження міміки, хвату, предметів біля рук і фону. Звукові доріжки переходять до нового MP4.\n- BADLAM показує хід обробки. Завдання можна зупинити й повторити.\n- Установи «Рух людини · NVIDIA CUDA» через «Компоненти BADLAM». Ваги та CUDA-бібліотеки завантажуються окремо й використовуються під час обробки.\n\nПеревірено на RTX 3070 Ti в 9-секундному відео, де людина в повний зріст підносить чашку до рота, а потім тримає її обома руками.\n",
+  "published_at": "2026-12-09T05:16:49Z",
   "assets": [
     {
-      "size": 12022374,
-      "digest": "sha256:309a85d51e6901176ae24a9abb84f786a2b225ff47d4de754e4e7a0e3d55df33",
-      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.1.12/BADLAM-1.1.12-payload.7z",
-      "name": "BADLAM-1.1.12-payload.7z"
+      "size": 12067655,
+      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.1.13/BADLAM-1.1.13-payload.7z",
+      "digest": "sha256:d8cf3225a464597d3540e395395d314ee6b5f8f304ea2e1b83098b62c2107c82",
+      "name": "BADLAM-1.1.13-payload.7z"
     },
     {
-      "size": 2498920,
-      "digest": "sha256:ec85c1814e4354850b457b4502603c5e578f0d5c831173de27e05783d8ca2bfb",
-      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.1.12/BADLAM-1.1.12-Online-Setup-x64.exe",
-      "name": "BADLAM-1.1.12-Online-Setup-x64.exe"
+      "size": 2498792,
+      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.1.13/BADLAM-1.1.13-Online-Setup-x64.exe",
+      "digest": "sha256:365b03cef8ff479c09ff2abe4537b1237d5f1d63d30b04d4fdfb2d8a815b568e",
+      "name": "BADLAM-1.1.13-Online-Setup-x64.exe"
     },
     {
       "size": 235,
-      "digest": "sha256:732be93b9b8384e4ab0ce99f700016eab4a9eb74b4d3bd1fdc2ca8bf9aba37d1",
-      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.1.12/BADLAM-1.1.12-windows-x64.update.json",
-      "name": "BADLAM-1.1.12-windows-x64.update.json"
+      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.1.13/BADLAM-1.1.13-windows-x64.update.json",
+      "digest": "sha256:fa3bac7831f8fcaf27c6e7bf17b64a3223d8fd80adee24490d8ae940d80912ea",
+      "name": "BADLAM-1.1.13-windows-x64.update.json"
     },
     {
       "size": 296,
-      "digest": "sha256:ea17763a927e973a229e9f7d3d1880e65f03b3872ab19053a338883e7ad0d48b",
-      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.1.12/SHA256SUMS.txt",
+      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.1.13/SHA256SUMS.txt",
+      "digest": "sha256:2ef1f034dbb2c85f650c3b03cdbdbd0d8be7b37ef2527744bb179a52405fc71b",
       "name": "SHA256SUMS.txt"
     }
   ]
