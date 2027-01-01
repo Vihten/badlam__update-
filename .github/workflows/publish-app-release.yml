@@ -102,6 +102,19 @@ jobs:
                 ($manifest.size -isnot [int] -and $manifest.size -isnot [long]) -or $manifest.size -ne $Assets[$installer].size) {
               throw 'The update manifest does not describe this installer.'
             }
+            if ($withPatch) {
+              if ($Assets[$patchName].size -gt 65536 -or $Assets[$bundleName].size -gt 104857600) {
+                throw 'Packaged patch exceeds desktop limits.'
+              }
+              $patch = Get-Content -LiteralPath (Join-Path $Directory $patchName) -Raw | ConvertFrom-Json -AsHashtable
+              if ($patch.Count -ne 7 -or ($patch.schemaVersion -isnot [int] -and $patch.schemaVersion -isnot [long]) -or
+                  $patch.schemaVersion -ne 2 -or $patch.channel -cne 'stable' -or $patch.version -cne $version.ToString() -or
+                  $patch.asset -cne $bundleName -or $patch.sha256 -cne $hashes[$bundleName] -or
+                  ($patch.size -isnot [int] -and $patch.size -isnot [long]) -or $patch.size -ne $Assets[$bundleName].size -or
+                  $patch.signature -isnot [string] -or $patch.signature -cnotmatch '\A[A-Za-z0-9+/]{512}\z') {
+                throw 'The packaged patch manifest does not describe the Windows update.'
+              }
+            }
           }
 
           $tag = $env:RELEASE_TAG
@@ -112,10 +125,16 @@ jobs:
           $installer = "$stem-Online-Setup-x64.exe"
           $manifestName = "$stem-windows-x64.update.json"
           $contentNames = @("$stem-payload.7z", $installer, $manifestName)
+          $withPatch = $version -ge [version]'1.2.2'
+          if ($withPatch) {
+            $bundleName = "$stem-windows-x64-packaged.bup"
+            $patchName = "$stem-windows-x64-packaged.patch.json"
+            $contentNames += @($bundleName, $patchName)
+          }
           $assetNames = $contentNames + 'SHA256SUMS.txt'
           $releases = Invoke-Gh api "$api/releases?per_page=100" --paginate --slurp | ConvertFrom-Json -NoEnumerate
           $matchingReleases = @(foreach ($page in $releases) { $page | Where-Object tag_name -CEQ $tag })
-          if ($matchingReleases.Count -ne 1) { throw 'Upload the four approved assets to a draft release for the selected tag.' }
+          if ($matchingReleases.Count -ne 1) { throw 'Upload the approved Windows assets to a draft release for the selected tag.' }
           $release = $matchingReleases[0]
           $assets = Read-Assets $release
           $endpoint = "$api/releases/$($release.id)"
