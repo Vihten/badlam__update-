@@ -1,58 +1,58 @@
 {
-  "tag_name": "v1.2.3",
-  "html_url": "https://github.com/Vihten/badlam__update-/releases/tag/v1.2.3",
+  "tag_name": "v1.2.4",
+  "html_url": "https://github.com/Vihten/badlam__update-/releases/tag/v1.2.4",
   "draft": false,
   "prerelease": false,
-  "body": "Оновлення тепер з’являються прямо у вікні Badlam. Встановіть нову версію одразу або відкладіть її до наступного запуску.\n\n![Badlam для Windows](https://raw.githubusercontent.com/Vihten/badlam__update-/main/docs/windows.png)\n\n**[Завантажити Badlam 1.2.3 для Windows x64](https://github.com/Vihten/badlam__update-/releases/download/v1.2.3/BADLAM-1.2.3-Online-Setup-x64.exe)**\n\n### Що змінилося\n\n- **Сповіщення.** Badlam перевіряє наявність оновлень під час запуску й кожні чотири години. Кнопка «Пізніше» приховує сповіщення про цю версію до наступного запуску. Оновити вручну можна в налаштуваннях.\n- **Налаштування.** Вирівняли перемикачі, підписи та стрілку вибору мови. Пошук навичок більше не змінює розмір вікна.\n- **Переносна версія.** Окремий підписаний пакет оновлює інтерфейс і оболонку Windows. Локальний сервер та моделі залишаються на диску без змін.\n\n### Перехід на 1.2.3\n\nДля версії **1.2.2, встановленої через інсталятор**, відкрийте налаштування та натисніть «Перевірити оновлення».\n\nДля **1.1.5 без механізму оновлення** або **переносної 1.2.2** скористайтеся інсталятором вище. Під час налаштування вкажіть наявну папку моделей. Це окреме встановлення, тому збережіть попередню переносну копію з історією розмов.",
-  "published_at": "2027-01-02T09:40:06Z",
+  "body": "У режимі «Глибоко» Badlam вибирає Qwen4 UD Q4, а в «Бусті» — IQ2. Якщо в каталозі з’явиться нова модель, її можна буде завантажити прямо зі сповіщення.\n\n![Badlam для Windows](https://raw.githubusercontent.com/Vihten/badlam__update-/main/docs/windows.png)\n\n**[Завантажити Badlam 1.2.4 для Windows x64](https://github.com/Vihten/badlam__update-/releases/download/v1.2.4/BADLAM-1.2.4-Online-Setup-x64.exe)**\n\n### Що змінилося\n\n- **Вибір моделі.** Для звичайного тексту Badlam використовує Strata, якщо її налаштовано на цьому ПК. Модель можна змінити вручну. Вибір режиму зберігається окремо для кожного комп’ютера в локальній мережі.\n- **Нові моделі.** Сповіщення показує назву, джерело й розмір файлів. Натисніть «Завантажити», щоб розпочати встановлення. Завантаження можна зупинити й продовжити. У версії 1.2.4 перелік ваг не змінився.\n- **Українська мова.** В оновленому локальному сервері уточнено мовні інструкції для відповідей і налаштування розпізнавання мовлення.\n\n### Як оновитися\n\nУ версії 1.2.3 натисніть «Оновити» у сповіщенні або відкрийте налаштування й перевірте оновлення. Для переносної версії оновляться інтерфейс і оболонка Windows. Локальний сервер залишиться без змін.\n\nВаги моделей завантажуються окремо в розділі «Налаштування → Локальні моделі». Для прискорення Strata потрібен підготовлений локальний пакет. Встановлені ваги завантажувати повторно не потрібно.",
+  "published_at": "2027-01-02T11:01:28Z",
   "assets": [
     {
-      "name": "BADLAM-1.2.3-payload.7z",
-      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.3/BADLAM-1.2.3-payload.7z",
-      "size": 12647351,
-      "digest": "sha256:e786ac9eebd2c6d43790d0650696e10a54332e7c0a5db671ae66db4157e228db"
+      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.4/BADLAM-1.2.4-payload.7z",
+      "size": 12655020,
+      "name": "BADLAM-1.2.4-payload.7z",
+      "digest": "sha256:fe17b91f0418513630dd6072db99b1a16915d2569945eced23fef5b8ec9c7775"
     },
     {
-      "name": "BADLAM-1.2.3-Online-Setup-x64.exe",
-      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.3/BADLAM-1.2.3-Online-Setup-x64.exe",
-      "size": 2499116,
-      "digest": "sha256:a41aabce458a3518e57b2d64b870b04965bdb83e903e1b2b607625e617b67ece"
+      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.4/BADLAM-1.2.4-Online-Setup-x64.exe",
+      "size": 2499088,
+      "name": "BADLAM-1.2.4-Online-Setup-x64.exe",
+      "digest": "sha256:c600702b2b022a0eabb0d79fb4abdde0d1bb9b4f65f38df01e9826273bad5d6a"
     },
     {
-      "name": "BADLAM-1.2.3-windows-x64.update.json",
-      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.3/BADLAM-1.2.3-windows-x64.update.json",
+      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.4/BADLAM-1.2.4-windows-x64.update.json",
       "size": 233,
-      "digest": "sha256:d1758eb795989445154f5ec7c4964c1e7f1d9c7394bc64d87e1197ea432d9389"
+      "name": "BADLAM-1.2.4-windows-x64.update.json",
+      "digest": "sha256:e7b3a353775232d89684021da782098b22bc16c8582f134c102af12bc85a1acd"
     },
     {
-      "name": "BADLAM-1.2.3-windows-x64-packaged.bup",
-      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.3/BADLAM-1.2.3-windows-x64-packaged.bup",
-      "size": 1641003,
-      "digest": "sha256:4ea3fa7e50041e35390225c0c06e8d89f3230762b72f48ab090c55cf47339ee5"
+      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.4/BADLAM-1.2.4-windows-x64-packaged.bup",
+      "size": 1650203,
+      "name": "BADLAM-1.2.4-windows-x64-packaged.bup",
+      "digest": "sha256:9947ebe2d706ff4620081c9506c2c38274b9b2ec306b4cf71cdafc3188de60ca"
     },
     {
-      "name": "BADLAM-1.2.3-windows-x64-packaged.patch.json",
-      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.3/BADLAM-1.2.3-windows-x64-packaged.patch.json",
+      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.4/BADLAM-1.2.4-windows-x64-packaged.patch.json",
       "size": 722,
-      "digest": "sha256:68a1f23e2f3156c12e8f49043e3fcb7c928db4c2f78993a4c5aefd8385f6128b"
+      "name": "BADLAM-1.2.4-windows-x64-packaged.patch.json",
+      "digest": "sha256:9914cfce53ce5382a398ca6ca4fff68e6b2263cf5fb2a3b1dbe462735d804489"
     },
     {
-      "name": "BADLAM-1.2.3-windows-x64-portable-ui.bup",
-      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.3/BADLAM-1.2.3-windows-x64-portable-ui.bup",
-      "size": 545537,
-      "digest": "sha256:eb91649d8b1ddb4cc56f06dd4e14006a8f8f06ac56c56c4c2e5575a4fb80ec25"
+      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.4/BADLAM-1.2.4-windows-x64-portable-ui.bup",
+      "size": 548980,
+      "name": "BADLAM-1.2.4-windows-x64-portable-ui.bup",
+      "digest": "sha256:84ac69aef477d7743a5795fe1ab8f46f11e940ba6c5056da37f694b0931e9ee9"
     },
     {
-      "name": "BADLAM-1.2.3-windows-x64-portable-ui.patch.json",
-      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.3/BADLAM-1.2.3-windows-x64-portable-ui.patch.json",
+      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.4/BADLAM-1.2.4-windows-x64-portable-ui.patch.json",
       "size": 724,
-      "digest": "sha256:847d891034692ad529eae4d7c7d0c1a68a46d88df0580c8b3cf12da160879096"
+      "name": "BADLAM-1.2.4-windows-x64-portable-ui.patch.json",
+      "digest": "sha256:e930426cd011d36bec895fa8659ae81b80726bd94c13fc5e7c0ddf7a4c2cee19"
     },
     {
-      "name": "SHA256SUMS.txt",
-      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.3/SHA256SUMS.txt",
+      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.4/SHA256SUMS.txt",
       "size": 729,
-      "digest": "sha256:9938fb7af207fb939595c2a26c1a8a765be3445d82f2196108e681af0b11eb74"
+      "name": "SHA256SUMS.txt",
+      "digest": "sha256:ef25fde6a62155c61098135f0545e97fea3010dac9d0ac878261184487f80312"
     }
   ]
 }
