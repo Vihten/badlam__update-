@@ -74,6 +74,49 @@ jobs:
             return $assets
           }
 
+          # Compare the UI-only update with the same files inside the packaged update.
+          # Hash in memory without extracting or executing anything in the archive.
+          function Read-UiHashes([string]$Path, [bool]$UiOnly) {
+            $stream = [IO.File]::OpenRead($Path)
+            try {
+              $gzip = [IO.Compression.GZipStream]::new($stream, [IO.Compression.CompressionMode]::Decompress)
+              $reader = [IO.BinaryReader]::new($gzip)
+              try {
+                $utf8 = [Text.UTF8Encoding]::new($false, $true)
+                $hashes = @{}
+                $seen = @{}
+                $total = 0
+                if ($reader.ReadUInt32() -ne 0x32505542) { throw 'Expected BUP2 update.' }
+                $count = $reader.ReadUInt32()
+                if ($count -lt 3 -or $count -gt 1024) { throw 'Invalid number of update entries.' }
+                for ($index = 0; $index -lt $count; $index++) {
+                  $length = $reader.ReadUInt16()
+                  if ($length -lt 1 -or $length -gt 160) { throw 'Invalid update path length.' }
+                  $pathBytes = $reader.ReadBytes($length)
+                  $name = $utf8.GetString($pathBytes)
+                  if ($pathBytes.Length -ne $length -or $seen.ContainsKey($name)) { throw 'Invalid update path.' }
+                  $seen[$name] = $true
+                  $size = $reader.ReadUInt32()
+                  $total += $size
+                  if ($size -lt 1 -or $size -gt 8MB -or $total -gt 64MB) { throw 'Invalid entry size.' }
+                  $bytes = $reader.ReadBytes($size)
+                  if ($bytes.Length -ne $size) { throw 'Incomplete update file.' }
+                  if ($name -ceq 'Desktop/BADLAM.exe' -or
+                      $name -cmatch '\AStudio/public/(?:[a-z][a-z0-9-]*\.(?:js|html|css|svg)|fonts/[A-Za-z0-9_-]+\.(?:woff2|txt))\z') {
+                    $hashes[$name] = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes))
+                  } elseif ($UiOnly -or $name.StartsWith('Studio/public/')) {
+                    throw 'Unexpected portable UI update entry.'
+                  }
+                }
+                if ($gzip.ReadByte() -ne -1) { throw 'Extra data in update.' }
+                foreach ($required in 'Desktop/BADLAM.exe','Studio/public/index.html','Studio/public/app.js') {
+                  if (!$hashes.ContainsKey($required)) { throw 'Missing UI entry.' }
+                }
+                return $hashes
+              } finally { $reader.Dispose() }
+            } finally { $stream.Dispose() }
+          }
+
           function Verify-Assets([string]$Directory, $Assets) {
             foreach ($name in $assetNames) {
               $path = Join-Path $Directory $name
@@ -102,9 +145,11 @@ jobs:
                 ($manifest.size -isnot [int] -and $manifest.size -isnot [long]) -or $manifest.size -ne $Assets[$installer].size) {
               throw 'The update manifest does not describe this installer.'
             }
-            if ($withPatch) {
+            foreach ($kind in $patchKinds) {
+              $bundleName = "$stem-windows-x64-$kind.bup"
+              $patchName = "$stem-windows-x64-$kind.patch.json"
               if ($Assets[$patchName].size -gt 65536 -or $Assets[$bundleName].size -gt 104857600) {
-                throw 'Packaged patch exceeds desktop limits.'
+                throw "$kind patch exceeds desktop limits."
               }
               $patch = Get-Content -LiteralPath (Join-Path $Directory $patchName) -Raw | ConvertFrom-Json -AsHashtable
               if ($patch.Count -ne 7 -or ($patch.schemaVersion -isnot [int] -and $patch.schemaVersion -isnot [long]) -or
@@ -112,7 +157,15 @@ jobs:
                   $patch.asset -cne $bundleName -or $patch.sha256 -cne $hashes[$bundleName] -or
                   ($patch.size -isnot [int] -and $patch.size -isnot [long]) -or $patch.size -ne $Assets[$bundleName].size -or
                   $patch.signature -isnot [string] -or $patch.signature -cnotmatch '\A[A-Za-z0-9+/]{512}\z') {
-                throw 'The packaged patch manifest does not describe the Windows update.'
+                throw "The $kind patch manifest does not describe the Windows update."
+              }
+            }
+            if ('portable-ui' -cin $patchKinds) {
+              $base = Read-UiHashes (Join-Path $Directory "$stem-windows-x64-packaged.bup") $false
+              $ui = Read-UiHashes (Join-Path $Directory "$stem-windows-x64-portable-ui.bup") $true
+              if ($base.Count -ne $ui.Count) { throw 'Different UI inventory sizes.' }
+              foreach ($name in $base.Keys) {
+                if ($base[$name] -cne $ui[$name]) { throw 'UI update content differs from packaged version.' }
               }
             }
           }
@@ -125,11 +178,11 @@ jobs:
           $installer = "$stem-Online-Setup-x64.exe"
           $manifestName = "$stem-windows-x64.update.json"
           $contentNames = @("$stem-payload.7z", $installer, $manifestName)
-          $withPatch = $version -ge [version]'1.2.2'
-          if ($withPatch) {
-            $bundleName = "$stem-windows-x64-packaged.bup"
-            $patchName = "$stem-windows-x64-packaged.patch.json"
-            $contentNames += @($bundleName, $patchName)
+          $patchKinds = @()
+          if ($version -ge [version]'1.2.2') { $patchKinds += 'packaged' }
+          if ($version -ge [version]'1.2.3') { $patchKinds += 'portable-ui' }
+          foreach ($kind in $patchKinds) {
+            $contentNames += @("$stem-windows-x64-$kind.bup", "$stem-windows-x64-$kind.patch.json")
           }
           $assetNames = $contentNames + 'SHA256SUMS.txt'
           $releases = Invoke-Gh api "$api/releases?per_page=100" --paginate --slurp | ConvertFrom-Json -NoEnumerate
