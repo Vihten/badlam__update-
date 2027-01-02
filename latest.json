@@ -1,58 +1,58 @@
 {
-  "tag_name": "v1.2.6",
-  "html_url": "https://github.com/Vihten/badlam__update-/releases/tag/v1.2.6",
+  "tag_name": "v1.2.7",
+  "html_url": "https://github.com/Vihten/badlam__update-/releases/tag/v1.2.7",
   "draft": false,
   "prerelease": false,
-  "body": "У Badlam 1.2.6 запит одразу з’являється в чаті. Під час роботи видно поточний крок, а під відповіддю Hermes — робочу папку та посилання на створені файли.\n\n![Badlam для Windows](https://raw.githubusercontent.com/Vihten/badlam__update-/main/docs/windows.png)\n\n**[Завантажити Badlam 1.2.6 для Windows x64](https://github.com/Vihten/badlam__update-/releases/download/v1.2.6/BADLAM-1.2.6-Online-Setup-x64.exe)**\n\n### Що змінилося\n\n- Чат показує тривалість запиту, активний рушій, кроки агента й швидкість у токенах за секунду, коли рушій передає виміри.\n- Hermes може зберегти самодостатню сторінку як `index.html`. Badlam відкриває її в ізольованому перегляді. Дані сторінки в цьому режимі тимчасові й очищаються після закриття або перезавантаження. Для простого запиту на створення й відкриття однієї сторінки Badlam після перевірки запису та структури HTML показує результат без повторної генерації. Щоб повторно відкрити готовий сайт, натисніть «Відкрити сайт» або напишіть «Відкрий сайт» у цьому чаті.\n- Під відповіддю можна переглянути вміст текстових файлів, відкрити робочу папку в Провіднику або скопіювати шлях. Перевірка простих програм Python показує, які тести справді виконано. Для непідтримуваних бібліотек доступна перевірка синтаксису.\n- Під час холодного запуску для явних запитів на створення сайту або редагування коду Qwen4 може визначити завдання на тому самому рушії, який використовує агент. Для продовження роботи з Qwen4 IQ2 та UD після відповіді Hermes модель може залишатися в пам’яті до 75 секунд. Перевірка запису файла більше не потребує повторного надсилання всього тексту моделі.\n- Підказки наступного запиту працюють і без завантаженої моделі підказок. Tab вставляє чернетку, Enter надсилає її.\n\n### Як працює автоматичний вибір\n\n- Після переходу на 1.2.6 доступний весь каталог, навіть якщо раніше було вибрано тільки кілька навичок. Нові локальні навички також підключаються автоматично.\n- Badlam добирає інструкції за назвою та описом навички. У налаштуваннях можна прибрати окремі навички з автоматичного вибору. Щоб тимчасово призупинити підбір, вимкніть «Навички» в інструментах. Ваші винятки збережуться.\n- Якщо для завдання потрібна конкретна навичка, вкажіть її назву в запиті. У приватному чаті та під час надсилання запиту на інший ПК локальні інструкції не передаються.\n\n### Як оновитися\n\nНатисніть «Оновити» у сповіщенні або в налаштуваннях і дочекайтеся перезапуску. Для переносної версії оновлюються інтерфейс і оболонка Windows. У переносних збірках зі старим сервером функції перевірки файлів, прискорення Hermes і нові виміри потребують також оновленого локального сервера. Звичайна інсталяція отримує його разом із застосунком. Встановлені моделі завантажувати повторно не потрібно.",
-  "published_at": "2027-01-02T12:15:37Z",
+  "body": "Badlam 1.2.7 готує «Буст» під час набору й швидше запускає Qwen4 IQ2 на SSD. Hermes отримав прискорення DFlash2 для локальних завдань.\n\n![Badlam для Windows](https://raw.githubusercontent.com/Vihten/badlam__update-/main/docs/windows.png)\n\n**[Завантажити Badlam 1.2.7 для Windows x64](https://github.com/Vihten/badlam__update-/releases/download/v1.2.7/BADLAM-1.2.7-Online-Setup-x64.exe)**\n\n### Що змінилося\n\n- На сумісних SSD Strata читає потрібні частини ваг за запитом. Це скорочує початкове завантаження та споживання оперативної пам’яті.\n- Після вибору «Бусту» або на початку набору звичайного локального повідомлення Badlam може завантажити модель заздалегідь. Текст чернетки залишається в полі вводу. Модель обирає дію тільки після надсилання. Приватні й мережеві чати не запускають цей прогрів.\n- Для локальних завдань Hermes із Qwen4 IQ2 режим «Буст» може використовувати той самий профіль Strata під час вибору дії й роботи з файлами. Це скорочує час очікування між етапами.\n- DFlash2 пропонує токени, а основна модель перевіряє їх. У підсумку відповіді видно, скільки пропозицій вона прийняла. Швидкість залежить від відеокарти, доступної пам’яті, завдання та довжини контексту.\n- Під час читання таблиць Hermes отримує точні суми числових стовпців, якщо дані придатні для підрахунку.\n- Після помилки інструмента Badlam не запускає весь запит повторно на іншому рушії. Це зменшує ризик повторного запису файлів.\n\n### Як оновитися\n\nНатисніть «Оновити» у сповіщенні або налаштуваннях і дочекайтеся перезапуску. Звичайна інсталяція отримає оновлений сервер разом із застосунком. Встановлені моделі залишаться на місці. Для прискорення потрібні сумісні локальні компоненти Strata й DFlash2.\n\nУ переносній версії автоматично оновлюються інтерфейс і оболонка Windows. Для нових можливостей Hermes потрібне також окреме оновлення локального сервера.",
+  "published_at": "2027-01-02T12:58:37Z",
   "assets": [
     {
-      "size": 12693031,
-      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.6/BADLAM-1.2.6-payload.7z",
-      "name": "BADLAM-1.2.6-payload.7z",
-      "digest": "sha256:abd4a01348ee87180d015578ffcd269d6e1cb05a036d4ff082f27ec7f5f22f68"
+      "digest": "sha256:3d9168a6cf5ce1c1a91b3e8653a98246276833dfba74eb50f247817d6694ca88",
+      "size": 12708563,
+      "name": "BADLAM-1.2.7-payload.7z",
+      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.7/BADLAM-1.2.7-payload.7z"
     },
     {
-      "size": 2499159,
-      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.6/BADLAM-1.2.6-Online-Setup-x64.exe",
-      "name": "BADLAM-1.2.6-Online-Setup-x64.exe",
-      "digest": "sha256:1ec3d0607d6af76b976bcd19548c9367f150fa1c800224caa8660f52a3699bbe"
+      "digest": "sha256:4aa0377f7e599a72790d0f3ad0d1c40f9a5698804cd3f20f65fd20fc3e828a2e",
+      "size": 2499189,
+      "name": "BADLAM-1.2.7-Online-Setup-x64.exe",
+      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.7/BADLAM-1.2.7-Online-Setup-x64.exe"
     },
     {
+      "digest": "sha256:6f845a0d9b6b13362298258ae4e8d65e68bd6631299f8d7f4076568441db9ed8",
       "size": 233,
-      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.6/BADLAM-1.2.6-windows-x64.update.json",
-      "name": "BADLAM-1.2.6-windows-x64.update.json",
-      "digest": "sha256:9c88c2e8647d6da90f27cd93f5b2db109b44c0e43623a3e0537b1f9761f8e005"
+      "name": "BADLAM-1.2.7-windows-x64.update.json",
+      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.7/BADLAM-1.2.7-windows-x64.update.json"
     },
     {
-      "size": 1696099,
-      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.6/BADLAM-1.2.6-windows-x64-packaged.bup",
-      "name": "BADLAM-1.2.6-windows-x64-packaged.bup",
-      "digest": "sha256:35143efc449f16bf7529678c0cc10f5cd97ea85853a87aaa6e9c1a0a8892e384"
+      "digest": "sha256:44071ffebae7334062672ea7dc6002bb4f848861c30ae808632790423b2a03d9",
+      "size": 1714023,
+      "name": "BADLAM-1.2.7-windows-x64-packaged.bup",
+      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.7/BADLAM-1.2.7-windows-x64-packaged.bup"
     },
     {
+      "digest": "sha256:2a8dd28966a0803230a666de98113945b848e4ddf8e8ab68bdf8ec441b8e1456",
       "size": 722,
-      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.6/BADLAM-1.2.6-windows-x64-packaged.patch.json",
-      "name": "BADLAM-1.2.6-windows-x64-packaged.patch.json",
-      "digest": "sha256:462faff26ded57157c4a9562566cbd7845efba73dbc4e63391058ceb0443e4f9"
+      "name": "BADLAM-1.2.7-windows-x64-packaged.patch.json",
+      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.7/BADLAM-1.2.7-windows-x64-packaged.patch.json"
     },
     {
-      "size": 560716,
-      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.6/BADLAM-1.2.6-windows-x64-portable-ui.bup",
-      "name": "BADLAM-1.2.6-windows-x64-portable-ui.bup",
-      "digest": "sha256:76c1d4657bd3e3cb6b49178cf1df12418323eaa19c7cb19997be7c12faef6c37"
+      "digest": "sha256:dc48856c598f5ec94cf774874539f43fc60c2ebd155ede2f89dc961f6f74da4f",
+      "size": 561225,
+      "name": "BADLAM-1.2.7-windows-x64-portable-ui.bup",
+      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.7/BADLAM-1.2.7-windows-x64-portable-ui.bup"
     },
     {
+      "digest": "sha256:b573c1a93833df2b36bd4a4e336cf1bcc4b3a11b72916fe5e62731f6df501257",
       "size": 724,
-      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.6/BADLAM-1.2.6-windows-x64-portable-ui.patch.json",
-      "name": "BADLAM-1.2.6-windows-x64-portable-ui.patch.json",
-      "digest": "sha256:996d97210bfcea5cdd7edbf6fa0c1db51d0c266e89ef17ca3a6ef61f52e63834"
+      "name": "BADLAM-1.2.7-windows-x64-portable-ui.patch.json",
+      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.7/BADLAM-1.2.7-windows-x64-portable-ui.patch.json"
     },
     {
+      "digest": "sha256:f761e5ec5992b70d5cd231eabc859ed09a1184058ddbaf93432f2b2af504f007",
       "size": 729,
-      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.6/SHA256SUMS.txt",
       "name": "SHA256SUMS.txt",
-      "digest": "sha256:5323355f065a5c5f6d9cc069c060d826862af5e5a15d459143b423e1a7d56c36"
+      "browser_download_url": "https://github.com/Vihten/badlam__update-/releases/download/v1.2.7/SHA256SUMS.txt"
     }
   ]
 }
